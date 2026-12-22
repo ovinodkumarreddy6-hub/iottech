@@ -1,0 +1,6 @@
+{
+  "name": "Kova Smart",
+  "description": "AI and IoT smart hardware e-commerce platform with live ESP32 sensor telemetry, Gemini shopping assistant, delivery tracking, and an admin analytics dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

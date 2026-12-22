@@ -1,0 +1,288 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile with private contact details and saved delivery addresses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "authMethod": { "type": "string", "enum": ["phone", "google"] },
+        "addresses": { "type": "array", "description": "Up to 5 saved shipping addresses." },
+        "interests": { "type": "array", "description": "Up to 10 shopping interest categories." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "authMethod", "addresses", "interests", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized platform administrator document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["super_admin", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Electronics catalog category definition (20 core categories).",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "description", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "AI, IoT, embedded, or robotics electronics component sold on NEXORA TECH.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "brand": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "modelNumber": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1800 },
+        "price": { "type": "number" },
+        "discountPrice": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "stock": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "operatingVoltage": { "type": "string", "maxLength": 80 },
+        "currentConsumption": { "type": "string", "maxLength": 80 },
+        "protocols": { "type": "string", "maxLength": 160 },
+        "interfaceDetails": { "type": "string", "maxLength": 160 },
+        "datasheetUrl": { "type": "string", "maxLength": 500 },
+        "pinoutSummary": { "type": "string", "maxLength": 600 },
+        "arduinoCode": { "type": "string", "maxLength": 4000 },
+        "esp32Code": { "type": "string", "maxLength": 4000 },
+        "gallery": { "type": "array", "description": "Up to 6 image URLs." },
+        "specs": { "type": "array", "description": "Up to 12 key-value spec entries." },
+        "tags": { "type": "array", "description": "Up to 12 search tags." },
+        "compatibleBoards": { "type": "array", "description": "Up to 10 compatible boards." },
+        "faqs": { "type": "array", "description": "Up to 8 product FAQs." },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "brand", "category", "description", "price", "stock", "imageUrl", "featured", "createdAt", "updatedAt"]
+    },
+    "Cart": {
+      "title": "Cart",
+      "description": "Per-user persisted shopping cart.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "items": { "type": "array", "description": "Up to 30 line items." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "items", "updatedAt"]
+    },
+    "Wishlist": {
+      "title": "Wishlist",
+      "description": "Per-user persisted wishlist of saved component IDs.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productIds": { "type": "array", "description": "Up to 50 saved product IDs." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productIds", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon managed by admins.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 3, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "percentOff": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "percentOff", "minOrder", "active", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order with GST, coupon discounts, invoice number, and 7-stage status.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "customerPhone": { "type": "string", "maxLength": 24 },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "couponDiscount": { "type": "number" },
+        "gstAmount": { "type": "number" },
+        "items": { "type": "array", "description": "Up to 30 purchased items." },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "deliveryCharge": { "type": "number" },
+        "total": { "type": "number" },
+        "shippingAddress": { "type": "object" },
+        "paymentMethod": { "type": "string", "enum": ["cod", "upi", "razorpay"] },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "transactionRef": { "type": "string", "maxLength": 100 },
+        "invoiceNumber": { "type": "string", "maxLength": 64 },
+        "orderStatus": { "type": "string", "enum": ["order_placed", "payment_confirmed", "confirmed", "processing", "packed", "shipped", "out_for_delivery", "delivered", "cancelled"] },
+        "estimatedDelivery": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "customerName", "items", "subtotal", "discount", "deliveryCharge", "total", "shippingAddress", "paymentMethod", "paymentStatus", "orderStatus", "estimatedDelivery", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Atomic payment transaction ledger entry associated with an order.",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["cod", "upi", "razorpay"] },
+        "status": { "type": "string", "enum": ["pending", "paid", "failed", "refunded"] },
+        "reference": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "orderId", "userId", "amount", "method", "status", "createdAt"]
+    },
+    "Delivery": {
+      "title": "Delivery",
+      "description": "Real-time 7-stage delivery tracking record synchronized with an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "carrier": { "type": "string", "maxLength": 80 },
+        "trackingNumber": { "type": "string", "maxLength": 64 },
+        "currentStatus": { "type": "string", "enum": ["order_placed", "payment_confirmed", "confirmed", "processing", "packed", "shipped", "out_for_delivery", "delivered", "cancelled"] },
+        "currentLocation": { "type": "string", "maxLength": 140 },
+        "addressSummary": { "type": "string", "maxLength": 240 },
+        "estimatedDelivery": { "type": "string", "maxLength": 60 },
+        "events": { "type": "array", "description": "Up to 14 tracking checkpoints." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "userId", "carrier", "trackingNumber", "currentStatus", "currentLocation", "addressSummary", "estimatedDelivery", "events", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review for a catalog product.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "productId", "userId", "userName", "rating", "comment", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Alert and update notifications for customers or admins.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "roleTarget": { "type": "string", "enum": ["customer", "admin"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 360 },
+        "type": { "type": "string", "enum": ["order", "delivery", "iot_alert", "auth", "system"] },
+        "orderId": { "type": "string", "maxLength": 64 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "roleTarget", "title", "message", "type", "read", "createdAt"]
+    },
+    "IoTDevice": {
+      "title": "IoTDevice",
+      "description": "Connected ESP32, ESP8266, or Arduino IoT sensor node telemetry.",
+      "type": "object",
+      "properties": {
+        "deviceId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "boardType": { "type": "string", "enum": ["ESP32", "ESP8266", "Arduino"] },
+        "location": { "type": "string", "maxLength": 100 },
+        "status": { "type": "string", "enum": ["online", "offline", "warning"] },
+        "temperature": { "type": "number" },
+        "humidity": { "type": "number" },
+        "voltage": { "type": "number" },
+        "signalRssi": { "type": "number" },
+        "tempLimitHigh": { "type": "number" },
+        "humidityLimitHigh": { "type": "number" },
+        "history": { "type": "array", "description": "Up to 24 recent sensor readings." },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["deviceId", "name", "boardType", "location", "status", "temperature", "humidity", "tempLimitHigh", "humidityLimitHigh", "history", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents indexed by Firebase Auth UID."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin accounts checked by isAdmin() rules."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Publicly readable 20 electronics categories managed by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable electronics component catalog managed by admins."
+    },
+    "/carts/{userId}": {
+      "schema": { "$ref": "#/entities/Cart" },
+      "description": "Per-user persisted shopping cart items."
+    },
+    "/wishlists/{userId}": {
+      "schema": { "$ref": "#/entities/Wishlist" },
+      "description": "Per-user persisted wishlist component IDs."
+    },
+    "/coupons/{couponCode}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promo discount coupons publicly fetchable by code and managed by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders with GST invoice metadata and 7-stage fulfillment status."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Atomic payment records written alongside orders."
+    },
+    "/deliveries/{orderId}": {
+      "schema": { "$ref": "#/entities/Delivery" },
+      "description": "Live 7-stage delivery tracking checkpoints synchronized with orders."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Product reviews readable by all, created by signed-in users."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "Customer and admin notifications for orders, deliveries, and IoT alerts."
+    },
+    "/iot_devices/{deviceId}": {
+      "schema": { "$ref": "#/entities/IoTDevice" },
+      "description": "Real-time ESP32/ESP8266/Arduino sensor node state and alert thresholds."
+    }
+  }
+}
